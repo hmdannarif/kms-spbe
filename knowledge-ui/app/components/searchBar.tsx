@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
+import api from '../../services/api'
 
 interface SearchResult {
   id: number;
@@ -34,8 +35,8 @@ export default function SearchBar() {
 
       try {
 
-        const res = await axios.get(
-          `http://localhost:3001/search?q=${query}`
+        const res = await api.get(
+          `/search?q=${query}`
         );
 
         setResults(res.data);
